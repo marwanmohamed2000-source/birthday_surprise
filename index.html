@@ -4,22 +4,149 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Happy 17th Birthday, Sankokti ❤️</title>
+
 <style>
-*{box-sizing:border-box} body{margin:0;background:#130b12;color:#fff0f5;font-family:Georgia,serif}
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px 18px;background:linear-gradient(#170b1688,#170b16ee),url('photo-first.jpg') center/cover}
-h1{font-size:clamp(2.5rem,8vw,5rem);margin:12px 0;color:#ffe0eb;text-shadow:0 3px 20px #000}
-.sub{font-size:1.15rem;max-width:650px;line-height:1.7}
-.panel{max-width:900px;margin:34px auto;padding:28px 20px;text-align:center}
-h2{color:#ffb8d0;font-size:2rem}.count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:600px;margin:24px auto}
-.unit{background:#351a2b;border:1px solid #9c5477;border-radius:16px;padding:18px 8px}.num{font: bold clamp(1.7rem,5vw,3rem) Arial}.unit small{display:block;color:#ffc6dc;letter-spacing:1px}
-button{background:#f3a9c6;color:#321525;border:0;border-radius:30px;padding:12px 22px;font-weight:bold;cursor:pointer}
-.hidden{display:none}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.gallery img{width:100%;height:300px;object-fit:cover;border-radius:16px}.memory{background:#281522;border-radius:18px;padding:18px;margin:18px auto;line-height:1.8;text-align:left;white-space:pre-line}
-video{width:100%;max-width:700px;border-radius:16px}
-iframe{width:min(100%,500px);height:152px;border:0;border-radius:12px}
-.eye{max-width:100%;width:600px;border-radius:16px}
-footer{text-align:center;padding:35px;color:#eeb5cc}
- .eyes-frame {
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #130b12;
+  color: #fff0f5;
+  font-family: Georgia, serif;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 28px 18px;
+  background:
+    linear-gradient(#170b1688,#170b16ee),
+    url('photo-selfie.jpg') center/cover;
+}
+
+h1 {
+  font-size: clamp(2.5rem,8vw,5rem);
+  margin: 12px 0;
+  color: #ffe0eb;
+  text-shadow: 0 3px 20px #000;
+}
+
+.sub {
+  font-size: 1.15rem;
+  max-width: 650px;
+  line-height: 1.7;
+}
+
+.panel {
+  max-width: 900px;
+  margin: 34px auto;
+  padding: 28px 20px;
+  text-align: center;
+}
+
+h2 {
+  color: #ffb8d0;
+  font-size: 2rem;
+}
+
+.count {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 10px;
+  max-width: 600px;
+  margin: 24px auto;
+}
+
+.unit {
+  background: #351a2b;
+  border: 1px solid #9c5477;
+  border-radius: 16px;
+  padding: 18px 8px;
+}
+
+.num {
+  font: bold clamp(1.7rem,5vw,3rem) Arial;
+}
+
+.unit small {
+  display: block;
+  color: #ffc6dc;
+  letter-spacing: 1px;
+}
+
+button {
+  background: #f3a9c6;
+  color: #321525;
+  border: 0;
+  border-radius: 30px;
+  padding: 12px 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 18px;
+}
+
+.memory-photo {
+  margin: 0;
+  background: #281522;
+  padding: 10px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.gallery img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+.memory-photo figcaption {
+  color: #ffc6dc;
+  padding: 13px 5px 7px;
+  text-align: center;
+  font-size: 1rem;
+}
+
+.memory {
+  background: #281522;
+  border-radius: 18px;
+  padding: 18px;
+  margin: 18px auto;
+  line-height: 1.8;
+  text-align: left;
+  white-space: pre-line;
+}
+
+video {
+  width: 100%;
+  max-width: 700px;
+  border-radius: 16px;
+}
+
+iframe {
+  width: min(100%,500px);
+  height: 152px;
+  border: 0;
+  border-radius: 12px;
+}
+
+.eyes-frame {
   width: 100%;
   max-width: 420px;
   height: 150px;
@@ -35,9 +162,40 @@ footer{text-align:center;padding:35px;color:#eeb5cc}
   object-position: center;
   display: block;
 }
+
+.eyes-caption {
+  text-align: center;
+  width: 100%;
+  max-width: 650px;
+  margin: 20px auto;
+  padding: 0 15px;
+  line-height: 1.7;
+}
+
+footer {
+  text-align: center;
+  padding: 35px;
+  color: #eeb5cc;
+}
+
+@media(max-width:480px) {
+  .count {
+    gap: 6px;
+  }
+
+  .unit {
+    padding: 14px 4px;
+  }
+
+  .eyes-frame {
+    height: 130px;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <section class="hero">
 <div>❤️</div>
 <h1>Happy 17th Birthday, Sankokti</h1>
@@ -45,49 +203,109 @@ footer{text-align:center;padding:35px;color:#eeb5cc}
 <p class="sub">A little place for our memories, our moments, and your special day.</p>
 <a href="#countdown"><button>Open your surprise</button></a>
 </section>
+
 <section class="panel" id="countdown">
 <h2 id="countTitle">The countdown to your day ❤️</h2>
 <p>December 20, 2026 · 12:00 AM · Egypt time</p>
+
 <div class="count" id="timer">
 <div class="unit"><span class="num" id="days">00</span><small>DAYS</small></div>
 <div class="unit"><span class="num" id="hours">00</span><small>HOURS</small></div>
 <div class="unit"><span class="num" id="minutes">00</span><small>MINUTES</small></div>
 <div class="unit"><span class="num" id="seconds">00</span><small>SECONDS</small></div>
 </div>
-<div id="celebration" class="hidden"><h1>Happy Birthday, Sankokti! 🎂❤️</h1><p class="sub">Today is all about you. I hope your year is full of happiness, success, and everything you wish for.</p></div>
+
+<div id="celebration" class="hidden">
+<h1>Happy Birthday, Sankokti! 🎂❤️</h1>
+<p class="sub">Today is all about you. I hope your year is full of happiness, success, and everything you wish for.</p>
+</div>
 </section>
+
 <section class="panel">
-<h2>Our first memory 🎥</h2>
+<h2>Our First Video 🎥</h2>
 <p>The first video we ever took together. One of the little moments I want to keep forever.</p>
-<video controls playsinline preload="metadata"><source src="first-video.mov" type="video/quicktime">Your browser does not support this video.</video>
+
+<video controls playsinline preload="metadata">
+<source src="first-video.mov" type="video/quicktime">
+Your browser does not support this video.
+</video>
 </section>
+
 <section class="panel">
-<h2>Our memories 📸</h2>
+<h2>Our Memories 📸</h2>
+
 <div class="gallery">
-<img src="photo first.jpg" alt="Our first picture">
-<img src="photo day.jpg" alt="Our first concert together">
-<img src="photo garden.jpg" alt="A fun memory together">
-<img src="photo early.jpg" alt="One of our early photos">
-<img src="photo cafe.jpg" alt="A memory together">
-<img src="photo selfie.jpg" alt="Our first selfie together">
-<img src="photo filter.jpg" alt="A silly selfie together">
+
+<figure class="memory-photo">
+<img src="photo-selfie.jpg" alt="Our first picture together">
+<figcaption>Our First Picture ❤️</figcaption>
+</figure>
+
+<figure class="memory-photo">
+<img src="photo-day.jpg" alt="Our first concert together">
+<figcaption>Our First Concert Together 🎶</figcaption>
+</figure>
+
+<figure class="memory-photo">
+<img src="photo-garden.jpg" alt="A memory together">
+<figcaption>A Beautiful Memory ❤️</figcaption>
+</figure>
+
+<figure class="memory-photo">
+<img src="photo-early.jpg" alt="One of our early photos">
+<figcaption>One of Our Early Memories</figcaption>
+</figure>
+
+<figure class="memory-photo">
+<img src="photo-cafe.jpg" alt="A memory together at the cafe">
+<figcaption>A Little Memory Together</figcaption>
+</figure>
+
+<figure class="memory-photo">
+<img src="photo-filter.jpg" alt="A funny selfie together">
+<figcaption>A Little Moment to Remember</figcaption>
+</figure>
+
+<figure class="memory-photo">
+<img src="photo-first.jpg" alt="Another memory together">
+<figcaption>Another Favorite Memory ❤️</figcaption>
+</figure>
+
 </div>
 </section>
+
 <section class="panel">
-<h2>Your eyes ✨</h2>
+<h2>Your Eyes ✨</h2>
+
 <div class="eyes-frame">
-  <img src="eyes.jpg" alt="Her beautiful eyes">
+<img src="eyes.jpg" alt="Her beautiful eyes">
 </div>
-<p class="sub">Some eyes don't just catch the light; they make every moment feel a little brighter. Yours are my favorite view. ❤️</p>
+
+<p class="sub eyes-caption">
+Some eyes don't just catch the light; they make every moment feel a little brighter. Yours are my favorite view. ❤️
+</p>
 </section>
+
 <section class="panel">
-<h2>A song for you 🎶</h2>
+<h2>A Song for You 🎶</h2>
 <p>Our song — press play below.</p>
-<iframe src="https://open.spotify.com/embed/track/0Tnb15IdXDWKuTRogD2s48?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-<p><a href="https://open.spotify.com/track/0Tnb15IdXDWKuTRogD2s48" target="_blank" rel="noopener">Open in Spotify</a></p>
+
+<iframe
+src="https://open.spotify.com/embed/track/0Tnb15IdXDWKuTRogD2s48?utm_source=generator"
+allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+loading="lazy">
+</iframe>
+
+<p>
+<a href="https://open.spotify.com/track/0Tnb15IdXDWKuTRogD2s48" target="_blank" rel="noopener">
+Open in Spotify
+</a>
+</p>
 </section>
+
 <section class="panel">
 <h2>For you, Sankokti ❤️</h2>
+
 <div class="memory">To my favorite girl, my princess, w kol haga helwa fe hayaty❤️
 
 Da talet birthday leky nkon maa baad w inshaallah msh akher wahd.
@@ -123,23 +341,39 @@ Happy Birthday, my favorite person.
 With all my love,
 Marwan❤️</div>
 </section>
+
 <footer>Made with love · Marwan ❤️ Sankokti</footer>
+
 <script>
 const target = new Date('2026-12-20T00:00:00+02:00').getTime();
-function updateCountdown(){
- const now=Date.now(), diff=target-now;
- if(diff<=0){
+
+function updateCountdown() {
+ const now = Date.now();
+ const diff = target - now;
+
+ if (diff <= 0) {
   document.getElementById('timer').classList.add('hidden');
   document.getElementById('countTitle').classList.add('hidden');
   document.getElementById('celebration').classList.remove('hidden');
   return;
  }
- document.getElementById('days').textContent=String(Math.floor(diff/86400000)).padStart(2,'0');
- document.getElementById('hours').textContent=String(Math.floor(diff%86400000/3600000)).padStart(2,'0');
- document.getElementById('minutes').textContent=String(Math.floor(diff%3600000/60000)).padStart(2,'0');
- document.getElementById('seconds').textContent=String(Math.floor(diff%60000/1000)).padStart(2,'0');
+
+ document.getElementById('days').textContent =
+  String(Math.floor(diff / 86400000)).padStart(2,'0');
+
+ document.getElementById('hours').textContent =
+  String(Math.floor(diff % 86400000 / 3600000)).padStart(2,'0');
+
+ document.getElementById('minutes').textContent =
+  String(Math.floor(diff % 3600000 / 60000)).padStart(2,'0');
+
+ document.getElementById('seconds').textContent =
+  String(Math.floor(diff % 60000 / 1000)).padStart(2,'0');
 }
-updateCountdown(); setInterval(updateCountdown,1000);
+
+updateCountdown();
+setInterval(updateCountdown,1000);
 </script>
+
 </body>
 </html>
