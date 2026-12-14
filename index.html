@@ -8,11 +8,31 @@
 <style>
 * { box-sizing: border-box; }
 
+html { scroll-behavior: smooth; }
+
 body {
   margin: 0;
   background: #130b12;
   color: #fff0f5;
   font-family: Georgia, serif;
+  overflow-x: hidden;
+}
+
+button {
+  background: linear-gradient(135deg,#ffc2d8,#e889b0);
+  color: #321525;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 24px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 15px;
+  transition: .3s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 22px #f3a9c655;
 }
 
 .hero {
@@ -22,36 +42,78 @@ body {
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 28px 18px;
+  padding: 30px 18px;
   background:
     linear-gradient(#170b1688,#170b16ee),
     url('photo-cafe.jpg') center/cover;
 }
 
+.hero-heart {
+  font-size: 55px;
+  animation: heartbeat 1.5s infinite;
+}
+
 h1 {
-  font-size: clamp(2.5rem,8vw,5rem);
-  margin: 12px 0;
+  font-size: clamp(2.3rem,8vw,5rem);
+  margin: 15px 0;
   color: #ffe0eb;
   text-shadow: 0 3px 20px #000;
-}
-
-.sub {
-  font-size: 1.15rem;
-  max-width: 650px;
-  line-height: 1.7;
-}
-
-.panel {
-  max-width: 900px;
-  margin: 34px auto;
-  padding: 28px 20px;
-  text-align: center;
 }
 
 h2 {
   color: #ffb8d0;
   font-size: 2rem;
 }
+
+h3 { color: #ffc6dc; }
+
+.sub {
+  font-size: 1.1rem;
+  max-width: 650px;
+  line-height: 1.8;
+}
+
+.panel {
+  max-width: 950px;
+  margin: 45px auto;
+  padding: 28px 20px;
+  text-align: center;
+}
+
+.divider {
+  width: 100px;
+  height: 2px;
+  background: #d77da2;
+  margin: 20px auto;
+  border-radius: 10px;
+}
+
+.hidden { display: none !important; }
+
+/* Floating hearts */
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  color: #f3a9c6;
+  pointer-events: none;
+  z-index: 10;
+  animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+/* Countdown */
 
 .count {
   display: grid;
@@ -78,17 +140,18 @@ h2 {
   letter-spacing: 1px;
 }
 
-button {
-  background: #f3a9c6;
-  color: #321525;
-  border: 0;
-  border-radius: 30px;
-  padding: 12px 22px;
-  font-weight: bold;
-  cursor: pointer;
+/* Video */
+
+video {
+  width: 100%;
+  max-width: 700px;
+  display: block;
+  margin: 25px auto;
+  border-radius: 18px;
+  background: #000;
 }
 
-.hidden { display: none; }
+/* Gallery */
 
 .gallery {
   display: grid;
@@ -102,6 +165,11 @@ button {
   padding: 10px;
   border-radius: 16px;
   overflow: hidden;
+  transition: .3s;
+}
+
+.memory-photo:hover {
+  transform: translateY(-6px);
 }
 
 .gallery img {
@@ -115,30 +183,100 @@ button {
 .memory-photo figcaption {
   color: #ffc6dc;
   padding: 13px 5px 7px;
-  text-align: center;
-  font-size: 1rem;
 }
+
+/* Eyes */
+
+.eyes-frame {
+  width: 100%;
+  max-width: 420px;
+  height: 170px;
+  margin: 20px auto;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.eyes-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Memories */
 
 .memory {
   background: #281522;
   border-radius: 18px;
-  padding: 18px;
+  padding: 22px;
   margin: 18px auto;
-  line-height: 1.8;
+  line-height: 1.9;
   text-align: left;
   white-space: pre-line;
 }
 
-video {
-  width: 100%;
-  max-width: 700px;
-  height: auto;
-  display: block;
-  margin: 20px auto;
-  border-radius: 16px;
-  object-fit: contain;
-  background: #000;
+/* 17 Reasons */
+
+.reasons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+  gap: 14px;
+  margin-top: 30px;
 }
+
+.reason-card {
+  background: linear-gradient(145deg,#48243a,#281522);
+  border: 1px solid #8c4c6b;
+  border-radius: 18px;
+  padding: 20px 10px;
+  color: #fff0f5;
+  min-height: 125px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.reason-card span {
+  font-size: 28px;
+}
+
+.reason-card strong {
+  color: #ffc6dc;
+}
+
+.reason-card:active {
+  transform: scale(.96);
+}
+
+.reason-message {
+  background: #49243a;
+  padding: 20px;
+  border-radius: 16px;
+  margin-top: 22px;
+  line-height: 1.8;
+  animation: appear .4s ease;
+  text-align: center;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Surprise */
+
+.surprise-box {
+  background: linear-gradient(145deg,#49243a,#241321);
+  padding: 28px 20px;
+  border-radius: 22px;
+  border: 1px solid #a65e80;
+  margin-top: 25px;
+  animation: appear .6s ease;
+  line-height: 1.9;
+}
+
+/* Spotify */
 
 iframe {
   width: min(100%,500px);
@@ -147,154 +285,291 @@ iframe {
   border-radius: 12px;
 }
 
-.eyes-frame {
-  width: 100%;
-  max-width: 420px;
-  height: 150px;
-  margin: 20px auto;
-  overflow: hidden;
-  border-radius: 16px;
-}
+/* Secret */
 
-.eyes-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-}
-
-.eyes-caption {
-  text-align: center;
-  width: 100%;
-  max-width: 650px;
-  margin: 20px auto;
-  padding: 0 15px;
-  line-height: 1.7;
+.secret-box {
+  background: #351a2b;
+  border: 1px solid #a65e80;
+  padding: 25px;
+  border-radius: 20px;
+  margin-top: 22px;
+  line-height: 1.9;
+  animation: appear .5s ease;
 }
 
 footer {
   text-align: center;
-  padding: 35px;
+  padding: 40px 15px;
   color: #eeb5cc;
 }
 
 @media(max-width:480px) {
   .count { gap: 6px; }
   .unit { padding: 14px 4px; }
-  .eyes-frame { height: 130px; }
+  .gallery img { height: 260px; }
+  .reasons-grid { grid-template-columns: repeat(2,1fr); }
 }
 </style>
 </head>
 
 <body>
 
+<!-- HERO -->
+
 <section class="hero">
-<div>❤️</div>
+
+<div class="hero-heart">❤️</div>
+
 <h1>Happy 17th Birthday, Sankokti</h1>
-<p class="sub">To my favorite girl, my princess, w kol haga helwa fe hayaty ❤️</p>
-<p class="sub">A little place for our memories, our moments, and your special day.</p>
-<a href="#countdown"><button>Open your surprise</button></a>
+
+<p class="sub">
+To my favorite girl, my princess,
+w kol haga helwa fe hayaty ❤️
+</p>
+
+<p class="sub">
+A little place for our memories,
+our moments, and your special day.
+</p>
+
+<button onclick="document.getElementById('countdown').scrollIntoView()">
+Open Your Surprise 🎁
+</button>
+
 </section>
 
+<!-- COUNTDOWN -->
+
 <section class="panel" id="countdown">
+
 <h2 id="countTitle">The countdown to your day ❤️</h2>
+
 <p>December 20, 2026 · 12:00 AM · Egypt time</p>
 
 <div class="count" id="timer">
-<div class="unit"><span class="num" id="days">00</span><small>DAYS</small></div>
-<div class="unit"><span class="num" id="hours">00</span><small>HOURS</small></div>
-<div class="unit"><span class="num" id="minutes">00</span><small>MINUTES</small></div>
-<div class="unit"><span class="num" id="seconds">00</span><small>SECONDS</small></div>
+<div class="unit">
+<span class="num" id="days">00</span>
+<small>DAYS</small>
+</div>
+
+<div class="unit">
+<span class="num" id="hours">00</span>
+<small>HOURS</small>
+</div>
+
+<div class="unit">
+<span class="num" id="minutes">00</span>
+<small>MINUTES</small>
+</div>
+
+<div class="unit">
+<span class="num" id="seconds">00</span>
+<small>SECONDS</small>
+</div>
 </div>
 
 <div id="celebration" class="hidden">
-<h1>Happy Birthday, Sankokti! 🎂❤️</h1>
-<p class="sub">Today is all about you. I hope your year is full of happiness, success, and everything you wish for.</p>
+<h1>Happy Birthday! 🎂❤️</h1>
+<p class="sub">
+Today is all about you. I hope your year is full
+of happiness, success, and everything you wish for.
+</p>
 </div>
+
 </section>
 
-<section class="panel">
-<h2>Our First Video 🎥</h2>
-<p>The first video we ever took together. One of the little moments I want to keep forever.</p>
+<!-- VIDEO -->
 
-<video controls playsinline preload="metadata"loop>
-<source src="first-video.mp4.mp4" type="video/mp4">
+<section class="panel">
+
+<h2>Our First Video 🎥</h2>
+
+<div class="divider"></div>
+
+<p>
+The first video we ever took together.
+One of the little moments I want to keep forever.
+</p>
+
+<video controls playsinline preload="metadata" loop>
+<source src="first-short-video.mp4.mp4" type="video/mp4">
 Your browser does not support this video.
 </video>
+
 </section>
 
+<!-- GALLERY -->
+
 <section class="panel">
+
 <h2>Our Memories 📸</h2>
+
+<div class="divider"></div>
+
+<p>Every picture has a story, and every story has you. ❤️</p>
 
 <div class="gallery">
 
 <figure class="memory-photo">
-<img src="photo-selfie.jpg" alt="Our first picture together">
+<img src="photo-selfie.jpg" alt="Our first picture">
 <figcaption>Our First Picture ❤️</figcaption>
 </figure>
 
 <figure class="memory-photo">
-<img src="photo-day.jpg" alt="Our first concert together">
+<img src="photo-day.jpg" alt="Our first concert">
 <figcaption>Our First Concert Together 🎶</figcaption>
 </figure>
 
 <figure class="memory-photo">
-<img src="photo-garden.jpg" alt="A memory together">
-<figcaption>A Beautiful Memory ❤️</figcaption>
+<img src="photo-garden.jpg" alt="A memory">
+<figcaption>A Beautiful Memory 🌹</figcaption>
 </figure>
 
 <figure class="memory-photo">
-<img src="photo-early.jpg" alt="One of our early photos">
+<img src="photo-early.jpg" alt="Early memory">
 <figcaption>One of Our Early Memories</figcaption>
 </figure>
 
 <figure class="memory-photo">
-<img src="photo-cafe.jpg" alt="A memory together at the cafe">
-<figcaption>A Little Memory Together</figcaption>
+<img src="photo-cafe.jpg" alt="Cafe memory">
+<figcaption>A Little Memory Together ☕</figcaption>
 </figure>
 
 <figure class="memory-photo">
-<img src="photo-filter.jpg" alt="A funny selfie together">
+<img src="photo-filter.jpg" alt="Funny selfie">
 <figcaption>A Little Moment to Remember</figcaption>
 </figure>
 
 <figure class="memory-photo">
-<img src="photo-first.jpg" alt="Another memory together">
+<img src="photo-first.jpg" alt="Another memory">
 <figcaption>Another Favorite Memory ❤️</figcaption>
 </figure>
 
 </div>
 </section>
 
+<!-- EYES -->
+
 <section class="panel">
+
 <h2>Your Eyes ✨</h2>
+
+<div class="divider"></div>
 
 <div class="eyes-frame">
 <img src="eyes.jpg" alt="Her beautiful eyes">
 </div>
 
-<p class="sub eyes-caption">
-Some eyes don't just catch the light; they make every moment feel a little brighter. Yours are my favorite view. ❤️
+<p class="sub">
+Some eyes don't just catch the light;
+they make every moment feel a little brighter.
+Yours are my favorite view. ❤️
 </p>
+
 </section>
 
-<section class="panel">
-<h2>Little Things About You ❤️</h2>
+<!-- 17 REASONS -->
 
-<div class="memory">
-There are a million little things I love about you.
+<section class="panel" id="reasons">
 
-Your smile, your laugh, your voice,
-and even the smallest details that make you who you are.
+<h2>17 Reasons Why I Love You ❤️</h2>
 
-I hope you never forget how special you are to me. ❤️
+<div class="divider"></div>
+
+<p>
+17 little reasons, and I could still write a million more.
+<br>
+Tap each number to discover a reason. 💌
+</p>
+
+<div class="reasons-grid">
+
+<button class="reason-card" onclick="showReason(1)">
+<span>😊</span><strong>01</strong>Your Smile
+</button>
+
+<button class="reason-card" onclick="showReason(2)">
+<span>😂</span><strong>02</strong>Your Laugh
+</button>
+
+<button class="reason-card" onclick="showReason(3)">
+<span>💗</span><strong>03</strong>Your Heart
+</button>
+
+<button class="reason-card" onclick="showReason(4)">
+<span>🎀</span><strong>04</strong>Your Voice
+</button>
+
+<button class="reason-card" onclick="showReason(5)">
+<span>🌷</span><strong>05</strong>Your Kindness
+</button>
+
+<button class="reason-card" onclick="showReason(6)">
+<span>🦋</span><strong>06</strong>Little Details
+</button>
+
+<button class="reason-card" onclick="showReason(7)">
+<span>✨</span><strong>07</strong>Your Personality
+</button>
+
+<button class="reason-card" onclick="showReason(8)">
+<span>👀</span><strong>08</strong>Your Eyes
+</button>
+
+<button class="reason-card" onclick="showReason(9)">
+<span>📸</span><strong>09</strong>Our Memories
+</button>
+
+<button class="reason-card" onclick="showReason(10)">
+<span>🌸</span><strong>10</strong>Your Happiness
+</button>
+
+<button class="reason-card" onclick="showReason(11)">
+<span>🤍</span><strong>11</strong>Your Support
+</button>
+
+<button class="reason-card" onclick="showReason(12)">
+<span>💬</span><strong>12</strong>Your Conversations
+</button>
+
+<button class="reason-card" onclick="showReason(13)">
+<span>🥹</span><strong>13</strong>Your Silly Moments
+</button>
+
+<button class="reason-card" onclick="showReason(14)">
+<span>🫶</span><strong>14</strong>Your Honesty
+</button>
+
+<button class="reason-card" onclick="showReason(15)">
+<span>❤️</span><strong>15</strong>Your Presence
+</button>
+
+<button class="reason-card" onclick="showReason(16)">
+<span>🌟</span><strong>16</strong>Your Dreams
+</button>
+
+<button class="reason-card" onclick="showReason(17)">
+<span>💍</span><strong>17</strong>Simply YOU
+</button>
+
 </div>
+
+<div id="reasonMessage" class="reason-message hidden">
+<h3 id="reasonTitle"></h3>
+<p id="reasonText"></p>
+</div>
+
 </section>
 
+<!-- SONG -->
+
 <section class="panel">
+
 <h2>A Song for You 🎶</h2>
-<p>Our song — press play below.</p>
+
+<div class="divider"></div>
+
+<p>Our song — press play below. ❤️</p>
 
 <iframe
 src="https://open.spotify.com/embed/track/0Tnb15IdXDWKuTRogD2s48?utm_source=generator"
@@ -303,14 +578,59 @@ loading="lazy">
 </iframe>
 
 <p>
-<a href="https://open.spotify.com/track/0Tnb15IdXDWKuTRogD2s48" target="_blank" rel="noopener">
-Open in Spotify
+<a href="https://open.spotify.com/track/0Tnb15IdXDWKuTRogD2s48"
+target="_blank" rel="noopener" style="color:#ffc6dc">
+Open in Spotify 🎧
 </a>
 </p>
+
 </section>
 
+<!-- SURPRISE -->
+
 <section class="panel">
-<h2>For you, Sankokti ❤️</h2>
+
+<h2>A Little Surprise for You 🎁</h2>
+
+<div class="divider"></div>
+
+<p>
+I saved something special just for you.
+Are you ready?
+</p>
+
+<button onclick="revealSurprise()">
+Reveal My Surprise 💌
+</button>
+
+<div id="surprise" class="surprise-box hidden">
+
+<h2>For My Favorite Girl ❤️</h2>
+
+<p>
+If I could give you one thing in this world,
+it would be the ability to see yourself through my eyes.
+
+Maybe then you would understand how special you are,
+how much happiness you bring into my life,
+and how lucky I feel to have all these memories with you.
+
+You deserve every beautiful thing in this world.
+
+Happy Birthday, my princess. 🌷❤️
+</p>
+
+</div>
+
+</section>
+
+<!-- MAIN LETTER -->
+
+<section class="panel">
+
+<h2>For You, Sankokti ❤️</h2>
+
+<div class="divider"></div>
 
 <div class="memory">To my favorite girl, my princess, w kol haga helwa fe hayaty❤️
 
@@ -346,39 +666,177 @@ Happy Birthday, my favorite person.
 
 With all my love,
 Marwan❤️</div>
+
 </section>
 
-<footer>Made with love · Marwan ❤️ Sankokti</footer>
+<!-- FINAL SECRET -->
+
+<section class="panel">
+
+<h2>One Last Thing... 🌙</h2>
+
+<p>There's one more thing I want you to read.</p>
+
+<button onclick="revealSecret()">
+Open My Last Message 💗
+</button>
+
+<div id="secret" class="secret-box hidden">
+
+<h2>Just You & Me ❤️</h2>
+
+<p>
+And if you ever wonder why I love you,
+just remember that I never needed 17 reasons.
+
+I just needed you.
+
+Thank you for being part of my life,
+for every memory, every laugh,
+and every little moment that became something special.
+
+I hope we get to make a million more memories together.
+
+Happy 17th Birthday, Sankokti.
+
+Forever grateful for you. ❤️
+</p>
+
+<div style="font-size:35px">❤️ 🌹 ❤️</div>
+
+</div>
+
+</section>
+
+<footer>
+Made with love · Marwan ❤️ Sankokti
+<br><br>
+A little world made just for you. ✨
+</footer>
 
 <script>
+
+// COUNTDOWN
+
 const target = new Date('2026-12-20T00:00:00+02:00').getTime();
 
 function updateCountdown() {
- const now = Date.now();
- const diff = target - now;
+  const now = Date.now();
+  const diff = target - now;
 
- if (diff <= 0) {
-  document.getElementById('timer').classList.add('hidden');
-  document.getElementById('countTitle').classList.add('hidden');
-  document.getElementById('celebration').classList.remove('hidden');
-  return;
- }
+  if (diff <= 0) {
+    document.getElementById('timer').classList.add('hidden');
+    document.getElementById('countTitle').classList.add('hidden');
+    document.getElementById('celebration').classList.remove('hidden');
+    return;
+  }
 
- document.getElementById('days').textContent =
-  String(Math.floor(diff / 86400000)).padStart(2,'0');
+  document.getElementById('days').textContent =
+    String(Math.floor(diff / 86400000)).padStart(2,'0');
 
- document.getElementById('hours').textContent =
-  String(Math.floor(diff % 86400000 / 3600000)).padStart(2,'0');
+  document.getElementById('hours').textContent =
+    String(Math.floor(diff % 86400000 / 3600000)).padStart(2,'0');
 
- document.getElementById('minutes').textContent =
-  String(Math.floor(diff % 3600000 / 60000)).padStart(2,'0');
+  document.getElementById('minutes').textContent =
+    String(Math.floor(diff % 3600000 / 60000)).padStart(2,'0');
 
- document.getElementById('seconds').textContent =
-  String(Math.floor(diff % 60000 / 1000)).padStart(2,'0');
+  document.getElementById('seconds').textContent =
+    String(Math.floor(diff % 60000 / 1000)).padStart(2,'0');
 }
 
 updateCountdown();
 setInterval(updateCountdown,1000);
+
+
+// 17 REASONS INTERACTION
+
+const reasons = {
+1: ["Your Smile ❤️","The way you smile can make even an ordinary day feel special. I hope I always get to see that smile."],
+2: ["Your Laugh 😂","I love hearing you laugh, especially when we're laughing about absolutely nothing."],
+3: ["Your Heart 💗","You have such a beautiful heart, and that's one of my favorite things about you."],
+4: ["Your Voice 🎀","Even the simplest conversations with you are something I look forward to."],
+5: ["Your Kindness 🌷","The little ways you care about people never go unnoticed."],
+6: ["Your Little Details 🦋","I notice the little things about you that you probably don't even think about."],
+7: ["Your Personality ✨","There's something about the way you are that makes you completely special."],
+8: ["Your Eyes 👀","I could never get tired of looking into your eyes. They're my favorite view."],
+9: ["Our Memories 📸","Every little memory we make becomes something I want to keep forever."],
+10: ["Your Happiness 🌸","Seeing you happy is one of the things that makes me happiest."],
+11: ["Your Support 🤍","I appreciate every time you stand by me and make things feel easier."],
+12: ["Your Conversations 💬","Even random conversations become my favorite moments with you."],
+13: ["Your Silly Moments 🥹","All those random moments that make us laugh are memories I treasure."],
+14: ["Your Honesty 🫶","I love that we can share our thoughts and be ourselves with each other."],
+15: ["Your Presence ❤️","Just having you in my life makes ordinary days feel more meaningful."],
+16: ["Your Dreams 🌟","I love seeing you dream big, and I hope you achieve everything you wish for."],
+17: ["Simply YOU 💍","The biggest reason of all is that you're simply you. I wouldn't want you to be anyone else."]
+};
+
+function showReason(number) {
+  const box = document.getElementById('reasonMessage');
+
+  document.getElementById('reasonTitle').textContent =
+    reasons[number][0];
+
+  document.getElementById('reasonText').textContent =
+    reasons[number][1];
+
+  box.classList.remove('hidden');
+
+  box.scrollIntoView({
+    behavior:'smooth',
+    block:'nearest'
+  });
+}
+
+
+// SURPRISE BUTTON
+
+function revealSurprise() {
+  const box = document.getElementById('surprise');
+  box.classList.toggle('hidden');
+
+  if (!box.classList.contains('hidden')) {
+    box.scrollIntoView({
+      behavior:'smooth',
+      block:'center'
+    });
+  }
+}
+
+
+// SECRET MESSAGE
+
+function revealSecret() {
+  const box = document.getElementById('secret');
+  box.classList.toggle('hidden');
+
+  if (!box.classList.contains('hidden')) {
+    box.scrollIntoView({
+      behavior:'smooth',
+      block:'center'
+    });
+  }
+}
+
+
+// FLOATING HEARTS
+
+function createHeart() {
+  const heart = document.createElement('div');
+
+  heart.className = 'heart';
+  heart.textContent = ['❤️','💕','💗','💖','🌸'][Math.floor(Math.random()*5)];
+
+  heart.style.left = Math.random()*100 + 'vw';
+  heart.style.fontSize = (12+Math.random()*18) + 'px';
+  heart.style.animationDuration = (5+Math.random()*5) + 's';
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(),10000);
+}
+
+setInterval(createHeart,900);
+
 </script>
 
 </body>
