@@ -19,6 +19,22 @@ video{width:100%;max-width:700px;border-radius:16px}
 iframe{width:min(100%,500px);height:152px;border:0;border-radius:12px}
 .eye{max-width:100%;width:600px;border-radius:16px}
 footer{text-align:center;padding:35px;color:#eeb5cc}
+ .eyes-frame {
+  width: 100%;
+  max-width: 420px;
+  height: 150px;
+  margin: 20px auto;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.eyes-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
 </style>
 </head>
 <body>
@@ -59,7 +75,9 @@ footer{text-align:center;padding:35px;color:#eeb5cc}
 </section>
 <section class="panel">
 <h2>Your eyes ✨</h2>
-<img class="eye" src="eyes.jpg" alt="Sankokti's eyes">
+<div class="eyes-frame">
+  <img src="eyes.jpg" alt="Her beautiful eyes">
+</div>
 <p class="sub">Some eyes don't just catch the light; they make every moment feel a little brighter. Yours are my favorite view. ❤️</p>
 </section>
 <section class="panel">
