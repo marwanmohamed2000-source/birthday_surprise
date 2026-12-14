@@ -7,7 +7,6 @@
 
 <style>
 * { box-sizing: border-box; }
-
 html { scroll-behavior: smooth; }
 
 body {
@@ -73,6 +72,14 @@ h3 { color: #ffc6dc; }
   line-height: 1.8;
 }
 
+.eyes-caption {
+  text-align: center;
+  margin: 15px auto 0;
+  padding: 0 15px;
+  line-height: 1.8;
+  max-width: 650px;
+}
+
 .panel {
   max-width: 950px;
   margin: 45px auto;
@@ -91,7 +98,6 @@ h3 { color: #ffc6dc; }
 .hidden { display: none !important; }
 
 /* Floating hearts */
-
 .heart {
   position: fixed;
   bottom: -30px;
@@ -114,7 +120,6 @@ h3 { color: #ffc6dc; }
 }
 
 /* Countdown */
-
 .count {
   display: grid;
   grid-template-columns: repeat(4,1fr);
@@ -141,7 +146,6 @@ h3 { color: #ffc6dc; }
 }
 
 /* Video */
-
 video {
   width: 100%;
   max-width: 700px;
@@ -152,7 +156,6 @@ video {
 }
 
 /* Gallery */
-
 .gallery {
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
@@ -168,9 +171,7 @@ video {
   transition: .3s;
 }
 
-.memory-photo:hover {
-  transform: translateY(-6px);
-}
+.memory-photo:hover { transform: translateY(-6px); }
 
 .gallery img {
   width: 100%;
@@ -186,12 +187,11 @@ video {
 }
 
 /* Eyes */
-
 .eyes-frame {
   width: 100%;
   max-width: 420px;
   height: 170px;
-  margin: 20px auto;
+  margin: 20px auto 0;
   overflow: hidden;
   border-radius: 18px;
 }
@@ -203,7 +203,6 @@ video {
 }
 
 /* Memories */
-
 .memory {
   background: #281522;
   border-radius: 18px;
@@ -215,7 +214,6 @@ video {
 }
 
 /* 17 Reasons */
-
 .reasons-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
@@ -237,17 +235,9 @@ video {
   gap: 8px;
 }
 
-.reason-card span {
-  font-size: 28px;
-}
-
-.reason-card strong {
-  color: #ffc6dc;
-}
-
-.reason-card:active {
-  transform: scale(.96);
-}
+.reason-card span { font-size: 28px; }
+.reason-card strong { color: #ffc6dc; }
+.reason-card:active { transform: scale(.96); }
 
 .reason-message {
   background: #49243a;
@@ -265,7 +255,6 @@ video {
 }
 
 /* Surprise */
-
 .surprise-box {
   background: linear-gradient(145deg,#49243a,#241321);
   padding: 28px 20px;
@@ -277,7 +266,6 @@ video {
 }
 
 /* Spotify */
-
 iframe {
   width: min(100%,500px);
   height: 152px;
@@ -286,7 +274,6 @@ iframe {
 }
 
 /* Secret */
-
 .secret-box {
   background: #351a2b;
   border: 1px solid #a65e80;
@@ -315,324 +302,262 @@ footer {
 <body>
 
 <!-- HERO -->
-
 <section class="hero">
+  <div class="hero-heart">❤️</div>
+  <h1>Happy 17th Birthday, Sankokti</h1>
 
-<div class="hero-heart">❤️</div>
+  <p class="sub">
+    To my favorite girl, my princess,
+    w kol haga helwa fe hayaty ❤️
+  </p>
 
-<h1>Happy 17th Birthday, Sankokti</h1>
+  <p class="sub">
+    A little place for our memories,
+    our moments, and your special day.
+  </p>
 
-<p class="sub">
-To my favorite girl, my princess,
-w kol haga helwa fe hayaty ❤️
-</p>
-
-<p class="sub">
-A little place for our memories,
-our moments, and your special day.
-</p>
-
-<button onclick="document.getElementById('countdown').scrollIntoView()">
-Open Your Surprise 🎁
-</button>
-
+  <button onclick="document.getElementById('countdown').scrollIntoView()">
+    Open Your Surprise 🎁
+  </button>
 </section>
 
 <!-- COUNTDOWN -->
-
 <section class="panel" id="countdown">
+  <h2 id="countTitle">The countdown to your day ❤️</h2>
+  <p>December 20, 2026 · 12:00 AM · Egypt time</p>
 
-<h2 id="countTitle">The countdown to your day ❤️</h2>
+  <div class="count" id="timer">
+    <div class="unit">
+      <span class="num" id="days">00</span>
+      <small>DAYS</small>
+    </div>
+    <div class="unit">
+      <span class="num" id="hours">00</span>
+      <small>HOURS</small>
+    </div>
+    <div class="unit">
+      <span class="num" id="minutes">00</span>
+      <small>MINUTES</small>
+    </div>
+    <div class="unit">
+      <span class="num" id="seconds">00</span>
+      <small>SECONDS</small>
+    </div>
+  </div>
 
-<p>December 20, 2026 · 12:00 AM · Egypt time</p>
-
-<div class="count" id="timer">
-<div class="unit">
-<span class="num" id="days">00</span>
-<small>DAYS</small>
-</div>
-
-<div class="unit">
-<span class="num" id="hours">00</span>
-<small>HOURS</small>
-</div>
-
-<div class="unit">
-<span class="num" id="minutes">00</span>
-<small>MINUTES</small>
-</div>
-
-<div class="unit">
-<span class="num" id="seconds">00</span>
-<small>SECONDS</small>
-</div>
-</div>
-
-<div id="celebration" class="hidden">
-<h1>Happy Birthday! 🎂❤️</h1>
-<p class="sub">
-Today is all about you. I hope your year is full
-of happiness, success, and everything you wish for.
-</p>
-</div>
-
+  <div id="celebration" class="hidden">
+    <h1>Happy Birthday! 🎂❤️</h1>
+    <p class="sub">
+      Today is all about you. I hope your year is full
+      of happiness, success, and everything you wish for.
+    </p>
+  </div>
 </section>
 
 <!-- VIDEO -->
-
 <section class="panel">
+  <h2>Our First Video 🎥</h2>
+  <div class="divider"></div>
 
-<h2>Our First Video 🎥</h2>
+  <p>
+    The first video we ever took together.
+    One of the little moments I want to keep forever.
+  </p>
 
-<div class="divider"></div>
-
-<p>
-The first video we ever took together.
-One of the little moments I want to keep forever.
-</p>
-
-<video controls playsinline preload="metadata" loop>
-<source src="first-short-video.mp4.mp4" type="video/mp4">
-Your browser does not support this video.
-</video>
-
+  <video controls playsinline preload="metadata" loop>
+    <source src="first-short-video.mp4.mp4" type="video/mp4">
+    Your browser does not support this video.
+  </video>
 </section>
 
 <!-- GALLERY -->
-
 <section class="panel">
+  <h2>Our Memories 📸</h2>
+  <div class="divider"></div>
+  <p>Every picture has a story, and every story has you. ❤️</p>
 
-<h2>Our Memories 📸</h2>
+  <div class="gallery">
+    <figure class="memory-photo">
+      <img src="photo-selfie.jpg" alt="Our first picture">
+      <figcaption>Our First Picture ❤️</figcaption>
+    </figure>
 
-<div class="divider"></div>
+    <figure class="memory-photo">
+      <img src="photo-day.jpg" alt="Our first concert">
+      <figcaption>Our First Concert Together 🎶</figcaption>
+    </figure>
 
-<p>Every picture has a story, and every story has you. ❤️</p>
+    <figure class="memory-photo">
+      <img src="photo-garden.jpg" alt="A memory">
+      <figcaption>A Beautiful Memory 🌹</figcaption>
+    </figure>
 
-<div class="gallery">
+    <figure class="memory-photo">
+      <img src="photo-early.jpg" alt="Early memory">
+      <figcaption>One of Our Early Memories</figcaption>
+    </figure>
 
-<figure class="memory-photo">
-<img src="photo-selfie.jpg" alt="Our first picture">
-<figcaption>Our First Picture ❤️</figcaption>
-</figure>
+    <figure class="memory-photo">
+      <img src="photo-cafe.jpg" alt="Cafe memory">
+      <figcaption>A Little Memory Together ☕</figcaption>
+    </figure>
 
-<figure class="memory-photo">
-<img src="photo-day.jpg" alt="Our first concert">
-<figcaption>Our First Concert Together 🎶</figcaption>
-</figure>
+    <figure class="memory-photo">
+      <img src="photo-filter.jpg" alt="Funny selfie">
+      <figcaption>A Little Moment to Remember</figcaption>
+    </figure>
 
-<figure class="memory-photo">
-<img src="photo-garden.jpg" alt="A memory">
-<figcaption>A Beautiful Memory 🌹</figcaption>
-</figure>
-
-<figure class="memory-photo">
-<img src="photo-early.jpg" alt="Early memory">
-<figcaption>One of Our Early Memories</figcaption>
-</figure>
-
-<figure class="memory-photo">
-<img src="photo-cafe.jpg" alt="Cafe memory">
-<figcaption>A Little Memory Together ☕</figcaption>
-</figure>
-
-<figure class="memory-photo">
-<img src="photo-filter.jpg" alt="Funny selfie">
-<figcaption>A Little Moment to Remember</figcaption>
-</figure>
-
-<figure class="memory-photo">
-<img src="photo-first.jpg" alt="Another memory">
-<figcaption>Another Favorite Memory ❤️</figcaption>
-</figure>
-
-</div>
+    <figure class="memory-photo">
+      <img src="photo-first.jpg" alt="Another memory">
+      <figcaption>Another Favorite Memory ❤️</figcaption>
+    </figure>
+  </div>
 </section>
 
 <!-- EYES -->
-
 <section class="panel">
+  <h2>Your Eyes ✨</h2>
+  <div class="divider"></div>
 
-<h2>Your Eyes ✨</h2>
+  <div class="eyes-frame">
+    <img src="eyes.jpg" alt="Her beautiful eyes">
+  </div>
 
-<div class="divider"></div>
-
-<div class="eyes-frame">
-<img src="eyes.jpg" alt="Her beautiful eyes">
-</div>
-
-<p class="sub">
-Some eyes don't just catch the light;
-they make every moment feel a little brighter.
-Yours are my favorite view. ❤️
-</p>
-
+  <p class="sub eyes-caption">
+    Some eyes don't just catch the light;
+    they make every moment feel a little brighter.
+    Yours are my favorite view. ❤️
+  </p>
 </section>
 
 <!-- 17 REASONS -->
-
 <section class="panel" id="reasons">
+  <h2>17 Reasons Why I Love You ❤️</h2>
+  <div class="divider"></div>
 
-<h2>17 Reasons Why I Love You ❤️</h2>
+  <p>
+    17 little reasons, and I could still write a million more.
+    <br>
+    Tap each number to discover a reason. 💌
+  </p>
 
-<div class="divider"></div>
+  <div class="reasons-grid">
+    <button class="reason-card" onclick="showReason(1)">
+      <span>😊</span><strong>01</strong>Your Smile
+    </button>
+    <button class="reason-card" onclick="showReason(2)">
+      <span>😂</span><strong>02</strong>Your Laugh
+    </button>
+    <button class="reason-card" onclick="showReason(3)">
+      <span>💗</span><strong>03</strong>Your Heart
+    </button>
+    <button class="reason-card" onclick="showReason(4)">
+      <span>🎀</span><strong>04</strong>Your Voice
+    </button>
+    <button class="reason-card" onclick="showReason(5)">
+      <span>🌷</span><strong>05</strong>Your Kindness
+    </button>
+    <button class="reason-card" onclick="showReason(6)">
+      <span>🦋</span><strong>06</strong>Little Details
+    </button>
+    <button class="reason-card" onclick="showReason(7)">
+      <span>✨</span><strong>07</strong>Your Personality
+    </button>
+    <button class="reason-card" onclick="showReason(8)">
+      <span>👀</span><strong>08</strong>Your Eyes
+    </button>
+    <button class="reason-card" onclick="showReason(9)">
+      <span>📸</span><strong>09</strong>Our Memories
+    </button>
+    <button class="reason-card" onclick="showReason(10)">
+      <span>🌸</span><strong>10</strong>Your Happiness
+    </button>
+    <button class="reason-card" onclick="showReason(11)">
+      <span>🤍</span><strong>11</strong>Your Support
+    </button>
+    <button class="reason-card" onclick="showReason(12)">
+      <span>💬</span><strong>12</strong>Your Conversations
+    </button>
+    <button class="reason-card" onclick="showReason(13)">
+      <span>🥹</span><strong>13</strong>Your Silly Moments
+    </button>
+    <button class="reason-card" onclick="showReason(14)">
+      <span>🫶</span><strong>14</strong>Your Honesty
+    </button>
+    <button class="reason-card" onclick="showReason(15)">
+      <span>❤️</span><strong>15</strong>Your Presence
+    </button>
+    <button class="reason-card" onclick="showReason(16)">
+      <span>🌟</span><strong>16</strong>Your Dreams
+    </button>
+    <button class="reason-card" onclick="showReason(17)">
+      <span>🫂</span><strong>17</strong>Your Hug
+    </button>
+  </div>
 
-<p>
-17 little reasons, and I could still write a million more.
-<br>
-Tap each number to discover a reason. 💌
-</p>
-
-<div class="reasons-grid">
-
-<button class="reason-card" onclick="showReason(1)">
-<span>😊</span><strong>01</strong>Your Smile
-</button>
-
-<button class="reason-card" onclick="showReason(2)">
-<span>😂</span><strong>02</strong>Your Laugh
-</button>
-
-<button class="reason-card" onclick="showReason(3)">
-<span>💗</span><strong>03</strong>Your Heart
-</button>
-
-<button class="reason-card" onclick="showReason(4)">
-<span>🎀</span><strong>04</strong>Your Voice
-</button>
-
-<button class="reason-card" onclick="showReason(5)">
-<span>🌷</span><strong>05</strong>Your Kindness
-</button>
-
-<button class="reason-card" onclick="showReason(6)">
-<span>🦋</span><strong>06</strong>Little Details
-</button>
-
-<button class="reason-card" onclick="showReason(7)">
-<span>✨</span><strong>07</strong>Your Personality
-</button>
-
-<button class="reason-card" onclick="showReason(8)">
-<span>👀</span><strong>08</strong>Your Eyes
-</button>
-
-<button class="reason-card" onclick="showReason(9)">
-<span>📸</span><strong>09</strong>Our Memories
-</button>
-
-<button class="reason-card" onclick="showReason(10)">
-<span>🌸</span><strong>10</strong>Your Happiness
-</button>
-
-<button class="reason-card" onclick="showReason(11)">
-<span>🤍</span><strong>11</strong>Your Support
-</button>
-
-<button class="reason-card" onclick="showReason(12)">
-<span>💬</span><strong>12</strong>Your Conversations
-</button>
-
-<button class="reason-card" onclick="showReason(13)">
-<span>🥹</span><strong>13</strong>Your Silly Moments
-</button>
-
-<button class="reason-card" onclick="showReason(14)">
-<span>🫶</span><strong>14</strong>Your Honesty
-</button>
-
-<button class="reason-card" onclick="showReason(15)">
-<span>❤️</span><strong>15</strong>Your Presence
-</button>
-
-<button class="reason-card" onclick="showReason(16)">
-<span>🌟</span><strong>16</strong>Your Dreams
-</button>
-
-<button class="reason-card" onclick="showReason(17)">
-<span>💍</span><strong>17</strong>Simply YOU
-</button>
-
-</div>
-
-<div id="reasonMessage" class="reason-message hidden">
-<h3 id="reasonTitle"></h3>
-<p id="reasonText"></p>
-</div>
-
+  <div id="reasonMessage" class="reason-message hidden">
+    <h3 id="reasonTitle"></h3>
+    <p id="reasonText"></p>
+  </div>
 </section>
 
 <!-- SONG -->
-
 <section class="panel">
+  <h2>A Song for You 🎶</h2>
+  <div class="divider"></div>
+  <p>Our song — press play below. ❤️</p>
 
-<h2>A Song for You 🎶</h2>
+  <iframe
+    src="https://open.spotify.com/embed/track/0Tnb15IdXDWKuTRogD2s48?utm_source=generator"
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+    loading="lazy">
+  </iframe>
 
-<div class="divider"></div>
-
-<p>Our song — press play below. ❤️</p>
-
-<iframe
-src="https://open.spotify.com/embed/track/0Tnb15IdXDWKuTRogD2s48?utm_source=generator"
-allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-loading="lazy">
-</iframe>
-
-<p>
-<a href="https://open.spotify.com/track/0Tnb15IdXDWKuTRogD2s48"
-target="_blank" rel="noopener" style="color:#ffc6dc">
-Open in Spotify 🎧
-</a>
-</p>
-
+  <p>
+    <a href="https://open.spotify.com/track/0Tnb15IdXDWKuTRogD2s48"
+       target="_blank" rel="noopener" style="color:#ffc6dc">
+      Open in Spotify 🎧
+    </a>
+  </p>
 </section>
 
 <!-- SURPRISE -->
-
 <section class="panel">
+  <h2>A Little Surprise for You 🎁</h2>
+  <div class="divider"></div>
 
-<h2>A Little Surprise for You 🎁</h2>
+  <p>
+    I saved something special just for you.
+    Are you ready?
+  </p>
 
-<div class="divider"></div>
+  <button onclick="revealSurprise()">
+    Reveal My Surprise 💌
+  </button>
 
-<p>
-I saved something special just for you.
-Are you ready?
-</p>
+  <div id="surprise" class="surprise-box hidden">
+    <h2>For My Favorite Girl ❤️</h2>
+    <p>
+      If I could give you one thing in this world,
+      it would be the ability to see yourself through my eyes.
 
-<button onclick="revealSurprise()">
-Reveal My Surprise 💌
-</button>
+      Maybe then you would understand how special you are,
+      how much happiness you bring into my life,
+      and how lucky I feel to have all these memories with you.
 
-<div id="surprise" class="surprise-box hidden">
+      You deserve every beautiful thing in this world.
 
-<h2>For My Favorite Girl ❤️</h2>
-
-<p>
-If I could give you one thing in this world,
-it would be the ability to see yourself through my eyes.
-
-Maybe then you would understand how special you are,
-how much happiness you bring into my life,
-and how lucky I feel to have all these memories with you.
-
-You deserve every beautiful thing in this world.
-
-Happy Birthday, my princess. 🌷❤️
-</p>
-
-</div>
-
+      Happy Birthday, my princess. 🌷❤️
+    </p>
+  </div>
 </section>
 
 <!-- MAIN LETTER -->
-
 <section class="panel">
+  <h2>For You, Sankokti ❤️</h2>
+  <div class="divider"></div>
 
-<h2>For You, Sankokti ❤️</h2>
-
-<div class="divider"></div>
-
-<div class="memory">To my favorite girl, my princess, w kol haga helwa fe hayaty❤️
+  <div class="memory">To my favorite girl, my princess, w kol haga helwa fe hayaty❤️
 
 Da talet birthday leky nkon maa baad w inshaallah msh akher wahd.
 
@@ -666,58 +591,47 @@ Happy Birthday, my favorite person.
 
 With all my love,
 Marwan❤️</div>
-
 </section>
 
 <!-- FINAL SECRET -->
-
 <section class="panel">
+  <h2>One Last Thing... 🌙</h2>
+  <p>There's one more thing I want you to read.</p>
 
-<h2>One Last Thing... 🌙</h2>
+  <button onclick="revealSecret()">
+    Open My Last Message 💗
+  </button>
 
-<p>There's one more thing I want you to read.</p>
+  <div id="secret" class="secret-box hidden">
+    <h2>Just You & Me ❤️</h2>
+    <p>
+      And if you ever wonder why I love you,
+      just remember that I never needed 17 reasons.
 
-<button onclick="revealSecret()">
-Open My Last Message 💗
-</button>
+      I just needed you.
 
-<div id="secret" class="secret-box hidden">
+      Thank you for being part of my life,
+      for every memory, every laugh,
+      and every little moment that became something special.
 
-<h2>Just You & Me ❤️</h2>
+      I hope we get to make a million more memories together.
 
-<p>
-And if you ever wonder why I love you,
-just remember that I never needed 17 reasons.
+      Happy 17th Birthday, Sankokti.
 
-I just needed you.
-
-Thank you for being part of my life,
-for every memory, every laugh,
-and every little moment that became something special.
-
-I hope we get to make a million more memories together.
-
-Happy 17th Birthday, Sankokti.
-
-Forever grateful for you. ❤️
-</p>
-
-<div style="font-size:35px">❤️ 🌹 ❤️</div>
-
-</div>
-
+      Forever grateful for you. ❤️
+    </p>
+    <div style="font-size:35px">❤️ 🌹 ❤️</div>
+  </div>
 </section>
 
 <footer>
-Made with love · Marwan ❤️ Sankokti
-<br><br>
-A little world made just for you. ✨
+  Made with love · Marwan ❤️ Sankokti
+  <br><br>
+  A little world made just for you. ✨
 </footer>
 
 <script>
-
 // COUNTDOWN
-
 const target = new Date('2026-12-20T00:00:00+02:00').getTime();
 
 function updateCountdown() {
@@ -747,9 +661,7 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown,1000);
 
-
-// 17 REASONS INTERACTION
-
+// 17 REASONS
 const reasons = {
 1: ["Your Smile ❤️","The way you smile can make even an ordinary day feel special. I hope I always get to see that smile."],
 2: ["Your Laugh 😂","I love hearing you laugh, especially when we're laughing about absolutely nothing."],
@@ -767,7 +679,7 @@ const reasons = {
 14: ["Your Honesty 🫶","I love that we can share our thoughts and be ourselves with each other."],
 15: ["Your Presence ❤️","Just having you in my life makes ordinary days feel more meaningful."],
 16: ["Your Dreams 🌟","I love seeing you dream big, and I hope you achieve everything you wish for."],
-17: ["Simply YOU 💍","The biggest reason of all is that you're simply you. I wouldn't want you to be anyone else."]
+17: ["Your Hug 🫂","Your hugs feel like home. That warm feeling I get when I'm in your arms is something I can't explain. It's like the whole world gets quieter, and for a little moment, everything feels right. I could stay in your arms forever, because that's where I feel safest and most at home. ❤️"]
 };
 
 function showReason(number) {
@@ -787,9 +699,7 @@ function showReason(number) {
   });
 }
 
-
 // SURPRISE BUTTON
-
 function revealSurprise() {
   const box = document.getElementById('surprise');
   box.classList.toggle('hidden');
@@ -802,9 +712,7 @@ function revealSurprise() {
   }
 }
 
-
 // SECRET MESSAGE
-
 function revealSecret() {
   const box = document.getElementById('secret');
   box.classList.toggle('hidden');
@@ -817,9 +725,7 @@ function revealSecret() {
   }
 }
 
-
 // FLOATING HEARTS
-
 function createHeart() {
   const heart = document.createElement('div');
 
@@ -836,7 +742,6 @@ function createHeart() {
 }
 
 setInterval(createHeart,900);
-
 </script>
 
 </body>
