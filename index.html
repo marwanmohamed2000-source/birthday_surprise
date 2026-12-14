@@ -136,7 +136,12 @@ button {
 video {
   width: 100%;
   max-width: 700px;
+  height: auto;
+  display: block;
+  margin: 20px auto;
   border-radius: 16px;
+  object-fit: contain;
+  background: #000;
 }
 
 iframe {
@@ -225,7 +230,7 @@ footer {
 <h2>Our First Video 🎥</h2>
 <p>The first video we ever took together. One of the little moments I want to keep forever.</p>
 
-<video controls playsinline preload="metadata">
+<video autoplay muted loop playsinline preload="auto">
 <source src="first-video.mov" type="video/quicktime">
 Your browser does not support this video.
 </video>
