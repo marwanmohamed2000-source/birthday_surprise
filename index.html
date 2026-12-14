@@ -273,6 +273,38 @@ iframe {
   border-radius: 12px;
 }
 
+.spotify-link {
+  margin-top: 18px;
+  text-align: center;
+}
+
+.spotify-link a {
+  color: #ffc6dc;
+  text-decoration: none;
+  font-size: 16px;
+  transition: .3s;
+}
+
+.spotify-link a:hover {
+  color: #fff0f5;
+}
+
+.song-quote {
+  color: #eeb5cc;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.9;
+  max-width: 500px;
+  margin: 18px auto 0;
+  opacity: 0;
+  animation: quoteFade 2s ease forwards;
+  animation-delay: .4s;
+}
+
+@keyframes quoteFade {
+  to { opacity: 1; }
+}
+
 /* Secret */
 .secret-box {
   background: #351a2b;
@@ -365,7 +397,7 @@ footer {
   </p>
 
   <video controls playsinline preload="metadata" loop>
-    <source src="first-video.mp4.mp4" type="video/mp4">
+    <source src="first-short-video.mp4.mp4" type="video/mp4">
     Your browser does not support this video.
   </video>
 </section>
@@ -513,12 +545,18 @@ footer {
     loading="lazy">
   </iframe>
 
-  <p>
+  <div class="spotify-link">
     <a href="https://open.spotify.com/track/0Tnb15IdXDWKuTRogD2s48"
-       target="_blank" rel="noopener" style="color:#ffc6dc">
+       target="_blank" rel="noopener">
       Open in Spotify 🎧
     </a>
-  </p>
+
+    <p class="song-quote">
+      “Khaletny ashof el donya maak wala fel ahlam
+      <br>
+      Aalmt albi y2ol ya habibi ara2 kalam ✨”
+    </p>
+  </div>
 </section>
 
 <!-- SURPRISE -->
