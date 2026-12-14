@@ -51,9 +51,12 @@ button:hover {
   content: "";
   position: absolute;
   inset: 0;
-  background:
+  background-image:
     linear-gradient(#170b1688,#170b16bb),
-    url('photo-cafe.jpg') center/contain no-repeat;
+    url('photo-cafe.jpg');
+  background-position: center, center 45%;
+  background-size: cover, 108% auto;
+  background-repeat: no-repeat;
   z-index: -1;
 }
 
@@ -107,7 +110,6 @@ h3 { color: #ffc6dc; }
 
 .hidden { display: none !important; }
 
-/* Floating hearts */
 .heart {
   position: fixed;
   bottom: -30px;
@@ -129,7 +131,6 @@ h3 { color: #ffc6dc; }
   50% { transform: scale(1.2); }
 }
 
-/* Countdown */
 .count {
   display: grid;
   grid-template-columns: repeat(4,1fr);
@@ -155,7 +156,6 @@ h3 { color: #ffc6dc; }
   letter-spacing: 1px;
 }
 
-/* Video */
 video {
   width: 100%;
   max-width: 700px;
@@ -165,7 +165,6 @@ video {
   background: #000;
 }
 
-/* Gallery */
 .gallery {
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
@@ -196,7 +195,6 @@ video {
   padding: 13px 5px 7px;
 }
 
-/* Eyes */
 .eyes-frame {
   width: 100%;
   max-width: 420px;
@@ -212,7 +210,6 @@ video {
   object-fit: cover;
 }
 
-/* Memories */
 .memory {
   background: #281522;
   border-radius: 18px;
@@ -223,7 +220,6 @@ video {
   white-space: pre-line;
 }
 
-/* 17 Reasons */
 .reasons-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
@@ -264,7 +260,6 @@ video {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Surprise */
 .surprise-box {
   background: linear-gradient(145deg,#49243a,#241321);
   padding: 28px 20px;
@@ -275,7 +270,6 @@ video {
   line-height: 1.9;
 }
 
-/* Spotify */
 iframe {
   width: min(100%,500px);
   height: 152px;
@@ -315,7 +309,6 @@ iframe {
   to { opacity: 1; }
 }
 
-/* Secret */
 .secret-box {
   background: #351a2b;
   border: 1px solid #a65e80;
@@ -343,7 +336,6 @@ footer {
 
 <body>
 
-<!-- HERO -->
 <section class="hero">
   <div class="hero-heart">❤️</div>
   <h1>Happy 17th Birthday, Sankokti</h1>
@@ -363,7 +355,6 @@ footer {
   </button>
 </section>
 
-<!-- COUNTDOWN -->
 <section class="panel" id="countdown">
   <h2 id="countTitle">The countdown to your day ❤️</h2>
   <p>December 20, 2026 · 12:00 AM · Egypt time</p>
@@ -396,7 +387,6 @@ footer {
   </div>
 </section>
 
-<!-- VIDEO -->
 <section class="panel">
   <h2>Our First Video 🎥</h2>
   <div class="divider"></div>
@@ -412,7 +402,6 @@ footer {
   </video>
 </section>
 
-<!-- GALLERY -->
 <section class="panel">
   <h2>Our Memories 📸</h2>
   <div class="divider"></div>
@@ -456,7 +445,6 @@ footer {
   </div>
 </section>
 
-<!-- EYES -->
 <section class="panel">
   <h2>Your Eyes ✨</h2>
   <div class="divider"></div>
@@ -472,7 +460,6 @@ footer {
   </p>
 </section>
 
-<!-- 17 REASONS -->
 <section class="panel" id="reasons">
   <h2>17 Reasons Why I Love You ❤️</h2>
   <div class="divider"></div>
@@ -484,57 +471,23 @@ footer {
   </p>
 
   <div class="reasons-grid">
-    <button class="reason-card" onclick="showReason(1)">
-      <span>😊</span><strong>01</strong>Your Smile
-    </button>
-    <button class="reason-card" onclick="showReason(2)">
-      <span>😂</span><strong>02</strong>Your Laugh
-    </button>
-    <button class="reason-card" onclick="showReason(3)">
-      <span>💗</span><strong>03</strong>Your Heart
-    </button>
-    <button class="reason-card" onclick="showReason(4)">
-      <span>🎀</span><strong>04</strong>Your Voice
-    </button>
-    <button class="reason-card" onclick="showReason(5)">
-      <span>🌷</span><strong>05</strong>Your Kindness
-    </button>
-    <button class="reason-card" onclick="showReason(6)">
-      <span>🦋</span><strong>06</strong>Little Details
-    </button>
-    <button class="reason-card" onclick="showReason(7)">
-      <span>✨</span><strong>07</strong>Your Personality
-    </button>
-    <button class="reason-card" onclick="showReason(8)">
-      <span>👀</span><strong>08</strong>Your Eyes
-    </button>
-    <button class="reason-card" onclick="showReason(9)">
-      <span>📸</span><strong>09</strong>Our Memories
-    </button>
-    <button class="reason-card" onclick="showReason(10)">
-      <span>🌸</span><strong>10</strong>Your Happiness
-    </button>
-    <button class="reason-card" onclick="showReason(11)">
-      <span>🤍</span><strong>11</strong>Your Support
-    </button>
-    <button class="reason-card" onclick="showReason(12)">
-      <span>💬</span><strong>12</strong>Your Conversations
-    </button>
-    <button class="reason-card" onclick="showReason(13)">
-      <span>🥹</span><strong>13</strong>Your Silly Moments
-    </button>
-    <button class="reason-card" onclick="showReason(14)">
-      <span>🫶</span><strong>14</strong>Your Honesty
-    </button>
-    <button class="reason-card" onclick="showReason(15)">
-      <span>❤️</span><strong>15</strong>Your Presence
-    </button>
-    <button class="reason-card" onclick="showReason(16)">
-      <span>🌟</span><strong>16</strong>Your Dreams
-    </button>
-    <button class="reason-card" onclick="showReason(17)">
-      <span>🫂</span><strong>17</strong>Your Hug
-    </button>
+    <button class="reason-card" onclick="showReason(1)"><span>😊</span><strong>01</strong>Your Smile</button>
+    <button class="reason-card" onclick="showReason(2)"><span>😂</span><strong>02</strong>Your Laugh</button>
+    <button class="reason-card" onclick="showReason(3)"><span>💗</span><strong>03</strong>Your Heart</button>
+    <button class="reason-card" onclick="showReason(4)"><span>🎀</span><strong>04</strong>Your Voice</button>
+    <button class="reason-card" onclick="showReason(5)"><span>🌷</span><strong>05</strong>Your Kindness</button>
+    <button class="reason-card" onclick="showReason(6)"><span>🦋</span><strong>06</strong>Little Details</button>
+    <button class="reason-card" onclick="showReason(7)"><span>✨</span><strong>07</strong>Your Personality</button>
+    <button class="reason-card" onclick="showReason(8)"><span>👀</span><strong>08</strong>Your Eyes</button>
+    <button class="reason-card" onclick="showReason(9)"><span>📸</span><strong>09</strong>Our Memories</button>
+    <button class="reason-card" onclick="showReason(10)"><span>🌸</span><strong>10</strong>Your Happiness</button>
+    <button class="reason-card" onclick="showReason(11)"><span>🤍</span><strong>11</strong>Your Support</button>
+    <button class="reason-card" onclick="showReason(12)"><span>💬</span><strong>12</strong>Your Conversations</button>
+    <button class="reason-card" onclick="showReason(13)"><span>🥹</span><strong>13</strong>Your Silly Moments</button>
+    <button class="reason-card" onclick="showReason(14)"><span>🫶</span><strong>14</strong>Your Honesty</button>
+    <button class="reason-card" onclick="showReason(15)"><span>❤️</span><strong>15</strong>Your Presence</button>
+    <button class="reason-card" onclick="showReason(16)"><span>🌟</span><strong>16</strong>Your Dreams</button>
+    <button class="reason-card" onclick="showReason(17)"><span>🫂</span><strong>17</strong>Your Hug</button>
   </div>
 
   <div id="reasonMessage" class="reason-message hidden">
@@ -543,7 +496,6 @@ footer {
   </div>
 </section>
 
-<!-- SONG -->
 <section class="panel">
   <h2>A Song for You 🎶</h2>
   <div class="divider"></div>
@@ -569,7 +521,6 @@ footer {
   </div>
 </section>
 
-<!-- SURPRISE -->
 <section class="panel">
   <h2>A Little Surprise for You 🎁</h2>
   <div class="divider"></div>
@@ -600,7 +551,6 @@ footer {
   </div>
 </section>
 
-<!-- MAIN LETTER -->
 <section class="panel">
   <h2>For You, Sankokti ❤️</h2>
   <div class="divider"></div>
@@ -641,7 +591,6 @@ With all my love,
 Marwan❤️</div>
 </section>
 
-<!-- FINAL SECRET -->
 <section class="panel">
   <h2>One Last Thing... 🌙</h2>
   <p>There's one more thing I want you to read.</p>
@@ -679,7 +628,6 @@ Marwan❤️</div>
 </footer>
 
 <script>
-// COUNTDOWN
 const target = new Date('2026-12-20T00:00:00+02:00').getTime();
 
 function updateCountdown() {
@@ -709,7 +657,6 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown,1000);
 
-// 17 REASONS
 const reasons = {
 1: ["Your Smile ❤️","The way you smile can make even an ordinary day feel special. I hope I always get to see that smile."],
 2: ["Your Laugh 😂","I love hearing you laugh, especially when we're laughing about absolutely nothing."],
@@ -747,7 +694,6 @@ function showReason(number) {
   });
 }
 
-// SURPRISE BUTTON
 function revealSurprise() {
   const box = document.getElementById('surprise');
   box.classList.toggle('hidden');
@@ -760,7 +706,6 @@ function revealSurprise() {
   }
 }
 
-// SECRET MESSAGE
 function revealSecret() {
   const box = document.getElementById('secret');
   box.classList.toggle('hidden');
@@ -773,7 +718,6 @@ function revealSecret() {
   }
 }
 
-// FLOATING HEARTS
 function createHeart() {
   const heart = document.createElement('div');
 
